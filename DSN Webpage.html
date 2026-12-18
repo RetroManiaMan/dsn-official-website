@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DSN: Dynamic Synthetic Notchland</title>
+<meta name="claude:search" content="Landing page for DSN (Dynamic Synthetic Notchland), a small dark notch extension for Chromium browsers, similar in spirit to a Dynamic Island. It has an interactive demo where you click the notch to cycle its states and pick a record to change the accent glow. Dark theme with lime accents, feature cards, install steps and privacy notes. Inspired by Glance.">
+<meta name="description" content="A compact, dark notch for your browser. Media, search, commands and Focus Mode, all in one doorway.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme="dark"],:root[data-theme="light"]{--bg:#050506;--surf:#101012;--line:rgba(255,255,255,.09);--text:#f4f5f2;--mute:rgba(255,255,255,.6);--green:#d4f11e;--a:#d4f11e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050506;--surf:#101012;--text:#f4f5f2}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 45% at 50% -5%,rgba(212,241,30,.13),transparent 70%)}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none}.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+nav .links{display:flex;gap:26px;align-items:center;font-weight:500;font-size:15px;color:var(--mute)}nav .links a{text-decoration:none}nav .links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}.btn.pri{background:var(--green);color:#0a0a0c;border-color:transparent}.btn.pri:hover{background:#e3ff3d}
+.hero{text-align:center;padding:64px 0 40px}
+h1{margin:0 auto;max-width:14ch;font-size:clamp(44px,8vw,86px);line-height:1;font-weight:800;letter-spacing:-.045em}h1 em{font-style:normal;background:linear-gradient(90deg,#d4f11e,#8be836);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:22px auto 30px;max-width:48ch;color:var(--mute);font-size:clamp(17px,2.4vw,21px)}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.demo{margin:56px auto 0;max-width:760px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,#e9e6df,#d7d3ca);padding:22px 22px 150px;position:relative;overflow:hidden;min-height:330px}
+.demo .ph{height:12px;border-radius:6px;background:rgba(0,0,0,.09);margin:92px 0 12px;width:62%}.demo .ph+.ph{margin:0 0 12px;width:80%}.demo .ph+.ph+.ph{width:48%}
+.notch{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:200px;height:36px;border-radius:20px;background:linear-gradient(180deg,#141416,#0a0a0c);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 transparent;overflow:hidden;color:#fff;text-align:left;transition:width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),box-shadow .5s;cursor:pointer}
+.notch:before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 75% 140% at 10% 50%,var(--a),transparent 72%);transition:opacity .5s;pointer-events:none}
+.notch[data-s=media]{width:320px;height:40px;box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 26px color-mix(in srgb,var(--a) 40%,transparent)}.notch[data-s=peek]{width:390px;height:78px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 26px color-mix(in srgb,var(--a) 40%,transparent)}
+.notch:not([data-s=idle]):before{opacity:.2}.notch>div{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:0 14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.notch[data-s=idle] .i,.notch[data-s=media] .m,.notch[data-s=peek] .p{opacity:1;transition-delay:.15s}
+.i{justify-content:center;font-weight:600;font-size:14px}.i b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.art{flex:none;width:26px;height:26px;border-radius:50%;background:var(--g)}.p .art{width:50px;height:50px;border-radius:13px}.t{font-weight:600;font-size:13px;white-space:nowrap;flex:1;min-width:0}.p .t{font-size:15px}.t small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:15px}.bars u{width:3px;background:var(--a);border-radius:2px;animation:bar .9s ease-in-out infinite;height:40%}.bars u:nth-child(2){animation-delay:.2s}.bars u:nth-child(3){animation-delay:.4s}@keyframes bar{50%{height:100%}}
+.ctl{display:flex;gap:6px;align-items:center}.ctl i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1)}.ctl i.pl{width:38px;height:38px;background:#fff;position:relative}.ctl i.pl:after{content:"";position:absolute;inset:11px 13px;border-left:4px solid #0a0a0c;border-right:4px solid #0a0a0c}
+.sw{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap;padding:0 12px}.sw span{font-size:13px;font-weight:600;color:#333;margin-right:6px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);background:var(--g);cursor:pointer;transition:transform .2s}.sw button:hover,.sw button[aria-pressed=true]{transform:scale(1.18)}.hint{position:absolute;bottom:68px;left:0;right:0;text-align:center;font-size:13px;color:#555;font-weight:500}
+section{padding:84px 0 0}h2{margin:0 0 12px;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.035em}.lede{color:var(--mute);max-width:56ch;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}.card{padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-3px);border-color:rgba(212,241,30,.35)}
+.card h3{margin:0 0 8px;font-size:20px;letter-spacing:-.015em}.card p{margin:0;color:var(--mute);font-size:15.5px}.tag{display:inline-block;margin-bottom:14px;padding:3px 11px;border-radius:999px;background:rgba(212,241,30,.12);color:var(--green);font-weight:700;font-size:12.5px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--surf)}.steps li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:50%;background:var(--green);color:#0a0a0c;font-weight:800}.steps b{display:block;margin-bottom:4px}.steps span{color:var(--mute);font-size:15px}
+.priv{display:flex;flex-wrap:wrap;gap:12px}.priv span{padding:12px 20px;border:1px solid var(--line);border-radius:999px;font-weight:600}.priv span:before{content:"\2713";color:var(--green);margin-right:10px;font-weight:800}
+footer{margin-top:96px;padding:34px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:var(--text)}
+@media(max-width:640px){nav .links a:not(.btn){display:none}.notch[data-s=peek]{width:310px}.notch[data-s=media]{width:270px}.p .ctl i:not(.pl){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#"><span class="dot"></span>DSN</a><div class="links"><a href="#features">Features</a><a href="#install">Install</a><a class="btn pri" href="https://github.com/RetroManiaMan/DynamicSyntheticNotchland-V0.2.1">Get DSN</a></div></nav>
+
+<header class="hero">
+<h1>Your browser has a <em>doorway.</em></h1>
+<p class="sub">DSN is a small, dark notch that lives on every page. Search, commands, your music and Focus Mode are one hover away.</p>
+<div class="cta"><a class="btn pri" href="https://github.com/RetroManiaMan/DynamicSyntheticNotchland-V0.2.1">Get DSN</a><a class="btn" href="#features">See what it does</a></div>
+<div class="demo" aria-label="Interactive demo of the DSN notch">
+<button class="notch" id="n" data-s="idle" aria-label="Demo notch. Click to change its state."><div class="i"><b></b><span id="clk">20:46</span></div><div class="m"><span class="art"></span><span class="t" id="t1">Afterglow Drive</span><span class="bars"><u></u><u></u><u></u></span></div><div class="p"><span class="art"></span><span class="t"><span id="t2">Afterglow Drive</span><small>Kaito Rune</small></span><span class="ctl"><i></i><i class="pl"></i><i></i></span></div></button>
+<div class="ph"></div><div class="ph"></div><div class="ph"></div>
+<div class="hint">Click the notch. Then pick a record.</div>
+<div class="sw" role="group" aria-label="Pick a record"><span>Now playing:</span></div>
+</div>
+</header>
+
+<section id="features"><h2>One small notch. A lot inside.</h2><p class="lede">Everything stays out of your way until you reach for it.</p>
+<div class="grid">
+<div class="card"><span class="tag">Media</span><h3>Colors that follow your music</h3><p>When a page plays media, the notch turns into a compact player and takes its accent from the artwork. Blue album, blue glow.</p></div>
+<div class="card"><span class="tag">Player</span><h3>Real controls, synced lyrics</h3><p>Play, seek, volume, repeat, and previous/next where the site supports them. Lyrics are opt-in and only fetched when you ask.</p></div>
+<div class="card"><span class="tag">Tabs</span><h3>Control it from any tab</h3><p>Pause from a different tab, or click the artwork to jump straight back to the one that is playing.</p></div>
+<div class="card"><span class="tag">Notchland</span><h3>Search and commands</h3><p>Search the web, run commands like /open, /newtab and /block, and open apps without leaving the page.</p></div>
+<div class="card"><span class="tag">Focus</span><h3>Focus Mode</h3><p>List the sites that pull you off track. DSN replaces them with a calm page. Turn on strict mode if you mean it.</p></div>
+<div class="card"><span class="tag">Yours</span><h3>Put it anywhere</h3><p>Top, bottom, left, right, or drag it anywhere. Switch to true black for OLED screens.</p></div>
+</div></section>
+
+<section id="install"><h2>Install in about a minute.</h2><p class="lede">Works in Chrome, Edge, Brave and other Chromium browsers.</p>
+<ol class="steps"><li><b>Download</b><span>Get the DSN .zip and unzip it somewhere permanent.</span></li><li><b>Open extensions</b><span>Go to chrome://extensions and turn on Developer mode.</span></li><li><b>Load unpacked</b><span>Pick the unzipped folder that contains manifest.json.</span></li><li><b>Refresh a tab</b><span>Hover the notch at the top. New tabs open Notchland.</span></li></ol></section>
+
+<section><h2>Private by design.</h2><p class="lede">DSN has no accounts and no analytics. Your settings and library stay in your browser.</p>
+<div class="priv"><span>No account needed</span><span>No analytics</span><span>Stays on your device</span><span>Lyrics are opt-in</span></div></section>
+
+<footer><div><b style="color:var(--text)">DSN v0.2.2 · Personal</b><br>The notch is the doorway. Notchland is the environment.</div>
+<div>Inspired by <a href="https://akshars07.github.io/">Akshar Srijan</a>’s Glance.<br>DSN, created by <a href="https://github.com/RetroManiaMan">RetroManiaMan</a> with <a href="https://claude.ai">Claude</a> and <a href="https://chatgpt.com">ChatGPT</a>.<br><a href="https://github.com/RetroManiaMan/DynamicSyntheticNotchland-V0.2.1">Source on GitHub</a></div></footer>
+</div>
+<script>
+const R=[{n:'Afterglow Drive',a:'Kaito Rune',c:'#4f7bff',g:'linear-gradient(135deg,#1c1670,#4f7bff 60%,#f58a9a)'},{n:'Midnight Loop',a:'Lowtide',c:'#ff5a4d',g:'linear-gradient(135deg,#4a0a1c,#ff5a4d 55%,#ffa03c)'},{n:'Static Bloom',a:'Vera Null',c:'#28d9a0',g:'linear-gradient(135deg,#033a3a,#28d9a0 60%,#8be836)'},{n:'Glass Hours',a:'Kaito Rune',c:'#c657f0',g:'linear-gradient(135deg,#2a0a55,#c657f0 55%,#ff5ab4)'}];
+const n=document.getElementById('n'),sw=document.querySelector('.sw'),S=['idle','media','peek'];let i=0;
+function pick(k){const r=R[k];n.style.setProperty('--a',r.c);n.style.setProperty('--g',r.g);t1.textContent=r.n;t2.textContent=r.n;n.querySelector('.p small').textContent=r.a;sw.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==k));if(n.dataset.s=='idle')n.dataset.s='media'}
+R.forEach((r,k)=>{const b=document.createElement('button');b.style.setProperty('--g',r.g);b.setAttribute('aria-label',r.n);b.onclick=()=>pick(k);sw.append(b)});
+n.onclick=()=>{i=(i+1)%S.length;n.dataset.s=S[i]};pick(0);n.dataset.s='idle';
+const tick=()=>{clk.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})};tick();setInterval(tick,15000);
+</script>
+</body>
+</html>
