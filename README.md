@@ -8,13 +8,10 @@ DSN is a browser extension built around a compact, interactive notch that brings
 
 ## Website preview
 
-<!--
-  Add a screenshot of the live DSN-Notchland website at:
-  public/images/website-preview.png
-  Then remove this comment if you no longer need the reminder.
--->
+<img width="1407" height="798" alt="Screenshot 2026-12-17 at 8 18 20 PM" src="https://github.com/user-attachments/assets/e7c459e0-ad74-4c62-b735-f59cb98faa6f" />
 
-![DSN-Notchland website preview](<img width="1407" height="798" alt="Screenshot 2026-12-17 at 8 18 20 PM" src="https://github.com/user-attachments/assets/b3366351-2cd7-4cb4-8019-df721099c514" />)
+![DSN-Notchland website preview](<img width="1407" height="798" alt="Screenshot 2026-12-17 at 8 18 20 PM" src="https://github.com/user-attachments/assets/e7c459e0-ad74-4c62-b735-f59cb98faa6f" />
+)
 
 ## Website
 
