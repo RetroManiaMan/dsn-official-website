@@ -1,0 +1,31 @@
+.footer {
+  margin-top: 96px;
+  padding: 34px 0 48px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 14.5px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer a {
+  color: var(--text);
+}
+.brand {
+  color: var(--text);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+}
+.footer .nav a {
+  color: var(--mute);
+  text-decoration: none;
+}
+.footer .nav a:hover,
+.footer .nav a[aria-current="page"] {
+  color: var(--text);
+}

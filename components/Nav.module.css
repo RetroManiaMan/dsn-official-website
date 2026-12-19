@@ -1,0 +1,48 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+.links {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--mute);
+}
+.links a {
+  text-decoration: none;
+}
+/* The prototype's hover rule also hit the lime "Get DSN" button and turned its
+   label near-white on lime. Scoped to non-button links here. */
+.links a:not(:global(.btn)):hover,
+.links a[aria-current="page"] {
+  color: var(--text);
+}
+@media (max-width: 860px) {
+  .links {
+    gap: 18px;
+  }
+}
+@media (max-width: 640px) {
+  .links a:not(:global(.btn)) {
+    display: none;
+  }
+}
